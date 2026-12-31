@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "QQ Music lyrics",
+    "description": "Shows the song currently playing in QQ Music and its synced lyrics above the composer.",
+    "detail": "docs/DETAIL.md"
+  }
+}

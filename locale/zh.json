@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "QQ 音乐歌词",
+    "description": "在输入框上方显示 QQ 音乐正在播放的歌曲与实时歌词。",
+    "detail": "docs/DETAIL.md"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "@local/qq-music-lyrics",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Shows the lyrics of the song currently playing in QQ Music above the DeepSeek Harness composer.",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "smtc.ps1",
+    "qrc.js",
+    "LICENSE-qrc-decoder",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": ["@deepseek-ai/dsh-client-ui-conversation"]
+    }
+  }
+}
