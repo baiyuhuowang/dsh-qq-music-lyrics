@@ -267,16 +267,28 @@ export function parseQrc(text) {
     const tags = [...body.matchAll(QRC_WORD)];
     if (tags.length === 0) continue;
     const words = [];
+    // QRC writes each word's text BEFORE its timing tag:
+    //   [lineStart,lineDur]first(start,dur)second(start,dur)...
+    // so a word spans from the end of the previous tag to the start of its own.
     for (let i = 0; i < tags.length; i += 1) {
       const tag = tags[i];
-      const start = tag.index + tag[0].length;
-      const end = i + 1 < tags.length ? tags[i + 1].index : body.length;
-      const w = body.slice(start, end);
+      const prevEnd = i === 0 ? 0 : tags[i - 1].index + tags[i - 1][0].length;
+      const w = body.slice(prevEnd, tag.index);
       if (!w) continue;
       words.push({
         t: Math.round(Number(tag[1])) / 1000,
         d: Math.round(Number(tag[2])) / 1000,
         w,
+      });
+    }
+    // Any text left after the last timing tag is kept so the line stays complete.
+    const lastTag = tags[tags.length - 1];
+    const tail = body.slice(lastTag.index + lastTag[0].length);
+    if (tail.trim()) {
+      words.push({
+        t: (Number(lastTag[1]) + Number(lastTag[2])) / 1000,
+        d: 0,
+        w: tail,
       });
     }
     if (words.length === 0) continue;
